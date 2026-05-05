@@ -66,6 +66,21 @@ python -m mlx_airy.benchmark
 
 Compares accuracy and throughput against `scipy.special.airy`.
 
+Measured on Apple M1 Max (MLX 0.31.1, SciPy 1.16.2, float32),
+`x in [-15, 15]`, all four outputs `(Ai, Ai', Bi, Bi')`:
+
+| N         | scipy (ms) | mlx (ms) | Speedup |
+|----------:|-----------:|---------:|--------:|
+| 1,000     |      3.30  |   32.07  |   0.1x  |
+| 10,000    |     15.76  |   31.65  |   0.5x  |
+| 100,000   |    147.69  |   35.55  |   4.2x  |
+| 1,000,000 |   1393.08  |  209.09  |   6.7x  |
+
+mlx-airy wins above ~30-50k points, where the Metal dispatch cost is
+amortised; below that, scipy's vectorised C path is faster. Worst-case
+float32 relative error is ~3e-4. Full numbers in
+[`benchmark_results.md`](benchmark_results.md).
+
 ## Author
 
 **Sheng-Kai Huang** (akai@fawstudio.com)
